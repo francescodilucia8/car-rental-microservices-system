@@ -1,0 +1,60 @@
+spring:
+  application:
+    name: reservation
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    url: jdbc:postgresql://localhost:5432/reservations
+    user: admin
+    password: changeme
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/reservations
+    username: admin
+    password: changeme
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: reservation
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: manual_immediate
+
+  mvc:
+    problemDetails:
+      enabled: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/CAR-RESERVATION
+
+
+payment:
+  service:
+    url: http://localhost:8085
+
+reservation:
+  client_id: 019df2dd-909a-4ad0-b360-b27cc1ca3324
+  client_secret: fruGfLmG6IfDdZuqxpe8rKokjJtuqT84
+  auth-server-url: http://localhost:9090/realms/CAR-RESERVATION/protocol/openid-connect/token
+
+server:
+  port: 8082
+

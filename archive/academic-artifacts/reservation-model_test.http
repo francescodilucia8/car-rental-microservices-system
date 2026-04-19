@@ -1,0 +1,95 @@
+### GET ALL MODELS works
+GET http://localhost:8082/api/v1/models
+Accept: application/json
+
+###
+
+### GET MODEL BY ID - SUCCESS works
+GET http://localhost:8082/api/v1/models/ba7cb202-4b46-4101-9067-b1c9ccd684fe
+Accept: application/json
+
+###
+
+### GET MODEL BY ID - NOT FOUND works
+GET http://localhost:8082/api/v1/models/ba7cb202-4b46-4101-9067-b1c9ccd684ff
+Accept: application/json
+
+###
+
+### CREATE MODEL - SUCCESS works
+POST http://localhost:8082/api/v1/models
+Content-Type: application/json
+Accept: application/json
+
+{
+  "model": "Punto",
+  "manufacturer": "Fiat",
+  "modelYear": 2023,
+  "segment": "SUV",
+  "numberOfDoors": 5,
+  "seatingCapacity": 5,
+  "luggageCapacity": 420,
+  "category": "LUXURY",
+  "pricing": {
+    "costPerDay": 55.00
+  }
+}
+
+###
+
+### CREATE MODEL - BAD REQUEST (missing category) works
+POST http://localhost:8082/api/v1/models
+Content-Type: application/json
+Accept: application/json
+
+{
+  "model": "Clio",
+  "manufacturer": "Renault"
+}
+
+###
+
+### UPDATE MODEL - SUCCESS works
+PUT http://localhost:8082/api/v1/models/ef971c5a-ef23-46d6-afdd-ae89d4dec93c
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "ef971c5a-ef23-46d6-afdd-ae89d4dec93c",
+  "model": "Civic Updated",
+  "manufacturer": "Honda",
+  "modelYear": 2024,
+  "segment": "COMPACT",
+  "numberOfDoors": 5,
+  "seatingCapacity": 5,
+  "luggageCapacity": 430,
+  "category": "SPORTS",
+  "pricing": {
+    "costPerDay": 60.00
+  }
+}
+
+###
+
+### UPDATE MODEL - NOT FOUND works
+PUT http://localhost:8082/api/v1/models/c0ece2c4-15af-466e-a2ef-ae9245e1ff70
+Content-Type: application/json
+Accept: application/json
+
+{
+  "id": "c0ece2c4-15af-466e-a2ef-ae9245e1ff70",
+  "model": "Ghost",
+  "manufacturer": "Phantom"
+}
+
+###
+
+### DELETE MODEL - SUCCESS works
+DELETE http://localhost:8082/api/v1/models/ef971c5a-ef23-46d6-afdd-ae89d4dec93c
+Accept: application/json
+
+###
+
+### DELETE MODEL - NOT FOUND works
+DELETE http://localhost:8082/api/v1/models/c0ece2c4-15af-466e-a2ef-ae9245e1ff70
+Accept: application/json

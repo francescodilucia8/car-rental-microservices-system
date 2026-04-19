@@ -1,0 +1,71 @@
+spring:
+  application:
+    name: payments
+
+  config:
+    import: file:.env[.properties]
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    url: jdbc:postgresql://localhost:5432/orders
+    user: admin
+    password: changeme
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orders
+    username: admin
+    password: changeme
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: reservation
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: manual_immediate
+
+  mvc:
+    problemDetails:
+      enabled: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:9090/realms/CAR-RESERVATION
+
+paypal:
+  client-id: ${PAYPAL_CLIENT_ID}
+  client-secret: ${PAYPAL_CLIENT_SECRET}
+  currency: EUR
+  mode: sandbox #or live
+  return-url: http://localhost:8085/api/v1/paypal/return
+  cancel-url: http://localhost:8085/api/v1/paypal/cancel
+
+
+payment-keycloak-client:
+  client_id: 6673dbe6-81e2-488e-b866-9bf8945d79d4
+  client_secret: eOWiGXBoI4YIE89FnaT7XieZGQbnwBwz
+  auth-server-url: http://localhost:9090/realms/CAR-RESERVATION/protocol/openid-connect/token
+
+
+reservation:
+  service:
+    url: http://localhost:8082
+
+server:
+  port: 8085
+

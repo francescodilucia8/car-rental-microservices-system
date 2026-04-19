@@ -1,0 +1,97 @@
+{
+	"info": {
+		"_postman_id": "563fb552-1124-43aa-9e10-7345f010bfde",
+		"name": "Web App 2",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "23415413"
+	},
+	"item": [
+		{
+			"name": "lab2",
+			"item": [
+				{
+					"name": "recharge",
+					"item": [
+						{
+							"name": "vehicles",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": "http://localhost:8091/api/v1/vehicles"
+							},
+							"response": []
+						},
+						{
+							"name": "vehicles",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"licencePlate\": \"1236\",\r\n  \"vehicleIdentificationNumber\": \"abc\",\r\n  \"model\": {\r\n    \"model\": \"model s\",\r\n    \"manufacturer\": \"tesla\",\r\n    \"category\": \"SPORTS\"\r\n  },\r\n  \"technicalSpec\": {\r\n    \"engineType\": \"ELECTRIC\",\r\n    \"transmission\": \"AUTOMATIC\",\r\n    \"driveTrain\": \"AWD\",\r\n    \"motorDisplacement\": 0\r\n  },\r\n  \"additionalNote\": {\r\n    \"note\": \"Excellent condition\"\r\n  },\r\n  \"feature\": {\r\n    \"name\": \"Sunroof\"\r\n  }\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "http://localhost:8091/api/v1/vehicles"
+							},
+							"response": []
+						},
+						{
+							"name": "vehicles by Id",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": "http://localhost:8091/api/v1/vehicles/203b38fb-487f-488c-92c3-f03b9ffe8327"
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "model",
+					"item": [
+						{
+							"name": "models",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": "http://localhost:8091/api/v1/models"
+							},
+							"response": []
+						},
+						{
+							"name": "models",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"model\": \"model y\",\r\n    \"manufacturer\": \"tesla\",\r\n    \"modelYear\": null,\r\n    \"segment\": null,\r\n    \"numberOfDoors\": null,\r\n    \"seatingCapacity\": null,\r\n    \"luggageCapacity\": null,\r\n    \"category\": \"SPORTS\",\r\n    \"vehicle\": null\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": "http://localhost:8091/api/v1/models"
+							},
+							"response": []
+						},
+						{
+							"name": "models by Id",
+							"request": {
+								"method": "GET",
+								"header": [],
+								"url": "http://localhost:8091/api/v1/models/a639d26c-df6d-4e16-a8fa-84fe2aca03a7"
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		}
+	]
+}

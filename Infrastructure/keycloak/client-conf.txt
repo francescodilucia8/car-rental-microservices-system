@@ -1,0 +1,2 @@
+client-id: 58f7d248-3905-4fed-b5c6-7379b5589fb4
+client-secret: 9qJDv5vaXGTN5Vqu7ruHdYIha9L4OJEk

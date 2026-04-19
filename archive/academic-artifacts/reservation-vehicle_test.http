@@ -1,0 +1,140 @@
+
+### GET ALL VEHICLES works
+GET http://localhost:8082/api/v1/vehicles
+Accept: application/json
+
+###
+
+### GET VEHICLE BY ID - SUCCESS works
+GET http://localhost:8082/api/v1/vehicles/7be2ca3f-e2f7-41d9-bf50-18193f6479fa
+Accept: application/json
+
+###
+
+### GET VEHICLE BY ID - NOT FOUND works
+GET http://localhost:8082/api/v1/vehicles/4f667b1f-b9ca-4ead-8e06-ae48c806dc06
+Accept: application/json
+
+###
+
+### CREATE VEHICLE - CONFLICT (DUPLICATE) works
+POST http://localhost:8082/api/v1/vehicles
+Content-Type: application/json
+Accept: application/json
+
+{
+  "licencePlate": "AB123CD",
+  "vehicleIdentificationNumber": "VIN123456789",
+  "model": {
+    "id": "d25a845e-f62e-46c1-8021-d1484a08dc27"
+  },
+  "technicalSpec": {
+    "engineType": "DIESEL",
+    "transmission": "MANUAL",
+    "driveTrain": "FWD",
+    "motorDisplacement": 1600
+  }
+}
+
+###
+
+### CREATE VEHICLE - BAD REQUEST (MISSING MODEL) works
+POST http://localhost:8082/api/v1/vehicles
+Content-Type: application/json
+Accept: application/json
+
+{
+  "licencePlate": "ZZ999ZZ",
+  "vehicleIdentificationNumber": "VIN999999999"
+}
+
+###
+
+### UPDATE VEHICLE - SUCCESS works
+PUT http://localhost:8082/api/v1/vehicles/ebe245f5-808b-4926-b8ed-82966884e971
+Content-Type: application/json
+Accept: application/json
+
+{
+  "licencePlate": "ZZ123ZZ",
+  "vehicleIdentificationNumber": "VIN000000000",
+  "model": {
+    "id": "e929dd8e-287d-482e-8e3b-697baa77d97b"
+  },
+  "technicalSpec": {
+    "engineType": "ELECTRIC",
+    "transmission": "AUTOMATIC",
+    "driveTrain": "AWD",
+    "motorDisplacement": 100000
+  }
+}
+
+###
+
+### UPDATE VEHICLE - NOT FOUND works
+PUT http://localhost:8082/api/v1/vehicles/4f667b1f-b9ca-4ead-8e06-ae48c806dc06
+Content-Type: application/json
+Accept: application/json
+
+{
+  "licencePlate": "XX999XX",
+  "vehicleIdentificationNumber": "VIN9999",
+  "model": {
+    "id": "f96a3e0c-9e69-428d-9756-5187b4049b35"
+  }
+}
+
+###
+
+### DELETE VEHICLE - SUCCESS
+DELETE http://localhost:8082/api/v1/vehicles/d47ea742-dbe9-4edf-96b7-a5209e3946c7
+Accept: application/json
+
+###
+
+### DELETE VEHICLE - NOT FOUND works
+DELETE http://localhost:8082/api/v1/vehicles/4f667b1f-b9ca-4ead-8e06-ae48c806dc06
+Accept: application/json
+
+###
+
+### ADD MAINTENANCE TO VEHICLE works
+POST http://localhost:8082/api/v1/vehicles/69fbadea-1a93-487f-8ca4-53948e89ad16/maintenances
+Content-Type: application/json
+Accept: application/json
+
+{
+  "description": "Change 4 tires",
+  "date": "2025-04-10T10:00:00"
+}
+
+### GET MAINTENANCE BY ID works
+GET http://localhost:8082/api/v1/vehicles/69fbadea-1a93-487f-8ca4-53948e89ad16/maintenances/37d733fd-dcb7-4298-b85d-4d9b223ce610
+Accept: application/json
+
+###
+
+### GET MAINTENANCE BY ID - NOT FOUND works
+GET http://localhost:8082/api/v1/vehicles/0fa99674-7b87-4f3b-97bc-c44d784c5ea8/maintenances/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+###
+
+### ADD ADDITIONAL NOTE TO VEHICLE works
+POST http://localhost:8082/api/v1/vehicles/69fbadea-1a93-487f-8ca4-53948e89ad16/notes
+Content-Type: application/json
+Accept: application/json
+
+{
+  "note": "Routine inspection2"
+}
+
+###
+
+### GET ADDITIONAL NOTES works
+GET http://localhost:8082/api/v1/vehicles/69fbadea-1a93-487f-8ca4-53948e89ad16/notes
+Accept: application/json
+
+### GET ADDITIONAL NOTES (Not found) works
+GET http://localhost:8082/api/v1/vehicles/ebecac6f-9f04-431c-a17a-a55d4f9321d7/notes
+Accept: application/json

@@ -1,0 +1,30 @@
+# IntelliJ
+.idea/
+*.iml
+
+# Gradle
+.gradle/
+**/.gradle-home/
+build/
+out/
+
+# Kotlin specific
+*.class
+*.jar
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker
+**/.docker
+
+# Frontend local artifacts
+**/node_modules/
+**/.vite/
+**/dist/
+
+Infrastructure/postgres/postgres_data/
+Infrastructure/postgres/postgres_sec_data/
+Infrastructure/kafka

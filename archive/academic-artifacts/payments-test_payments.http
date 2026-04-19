@@ -1,0 +1,150 @@
+### Base URL
+@baseUrl = http://localhost:8085
+@orderId = ee7ed5cd-33a6-4690-9a77-65e89de98ed3
+@token = 7VK60313AC127854U
+@payerId = 3GSM96C3PCZJ2
+
+##############################################
+# 1. Create Order
+##############################################
+
+### 1.1 Valid Create Order
+POST {{baseUrl}}/api/v1/orders
+Content-Type: application/json
+Idempotency-Key: test-325
+
+{
+  "reservationId": "dc5dd8ba-005f-4048-ba51-59b09747f5af",
+  "amount": 43.11,
+  "currency": "EUR"
+}
+
+### 1.2 Repeat Create Order (Idempotency)
+# Same Idempotency-Key should return same ID and not create a new order
+
+### 1.3 Missing Idempotency-Key
+POST {{baseUrl}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "reservationId": "11111111-2222-3333-4444-555555555555",
+  "amount": 123.45,
+  "currency": "EUR"
+}
+
+### 1.4 Invalid Idempotency-Key (blank)
+POST {{baseUrl}}/api/v1/orders
+Content-Type: application/json
+Idempotency-Key:
+
+{
+  "reservationId": "11111111-2222-3333-4444-555555555555",
+  "amount": 123.45,
+  "currency": "EUR"
+}
+
+### 1.5 Negative Amount
+POST {{baseUrl}}/api/v1/orders
+Content-Type: application/json
+Idempotency-Key: neg-amount
+
+{
+  "reservationId": "11111111-2222-3333-4444-555555555555",
+  "amount": -10,
+  "currency": "EUR"
+}
+
+### 1.6 Invalid Currency Code
+POST {{baseUrl}}/api/v1/orders
+Content-Type: application/json
+Idempotency-Key: bad-currency
+
+{
+  "reservationId": "11111111-2222-3333-4444-555555555555",
+  "amount": 100,
+  "currency": "EURO"
+}
+
+### 1.7 Non-UUID reservationId
+POST {{baseUrl}}/api/v1/orders
+Content-Type: application/json
+Idempotency-Key: bad-uuid
+
+{
+  "reservationId": "not-a-uuid",
+  "amount": 100,
+  "currency": "EUR"
+}
+
+##############################################
+# 2. Retrieve Orders
+##############################################
+
+### 2.1 Get All Orders
+GET {{baseUrl}}/api/v1/orders
+Accept: application/json
+
+### 2.2 Get Existing Order by ID
+# Replace <orderId> with a valid UUID from creation response
+GET {{baseUrl}}/api/v1/orders/{{orderId}}
+Accept: application/json
+
+### 2.3 Get Non-Existing Order
+GET {{baseUrl}}/api/v1/orders/00000000-0000-0000-0000-000000000000
+Accept: application/json
+
+##############################################
+# 3. Capture Flow via Order ID
+##############################################
+
+### 3.1 Valid Capture
+# Replace <orderId> and <token> and <payerId> with real values ???
+GET {{baseUrl}}/api/v1/orders/{{orderId}}/capture?token={{token}}&PayerID={{payerId}}
+
+### 3.2 Capture with Blank Token
+GET {{baseUrl}}/api/v1/orders/{{orderId}}/capture?token=&PayerID=payer123
+
+### 3.3 Capture with Invalid State
+# Calling capture on an order already CAPTURED or FAILED
+GET {{baseUrl}}/api/v1/orders/{{orderId}}/capture?token=<token>&PayerID={{payerId}}
+
+##############################################
+# 4. Cancel Flow via Order ID
+##############################################
+
+### 4.1 Valid Cancel
+# Replace <orderId> and <token> with real values
+GET {{baseUrl}}/api/v1/orders/{{orderId}}/cancel?token={{token}}
+
+### 4.2 Cancel with Blank Token
+GET {{baseUrl}}/api/v1/orders/{{orderId}}/cancel?token=
+
+### 4.3 Cancel with Invalid State
+# Calling cancel on an order already VOIDED or CAPTURED
+GET {{baseUrl}}/api/v1/orders/{{orderId}}/cancel?token={{token}}
+
+##############################################
+# 5. PayPal Callback Endpoints
+##############################################
+
+### 5.1 PayPal Return Callback (Capture via PayPal ID)
+GET {{baseUrl}}/api/v1/paypal/capture?token={{token}}&PayerID={{payerId}}
+
+### 5.2 PayPal Return Missing Params
+GET {{baseUrl}}/api/v1/paypal/capture
+
+### 5.3 PayPal Cancel Callback
+GET {{baseUrl}}/api/v1/paypal/cancel?token={{token}}
+
+### 5.4 PayPal Cancel Missing Param
+GET {{baseUrl}}/api/v1/paypal/cancel
+
+##############################################
+# 6. Swagger & Health
+##############################################
+
+### 6.1 Swagger UI
+GET {{baseUrl}}/swagger-ui/index.html
+
+### 6.2 OpenAPI JSON
+GET {{baseUrl}}/v3/api-docs

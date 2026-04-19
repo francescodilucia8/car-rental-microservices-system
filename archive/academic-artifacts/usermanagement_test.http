@@ -1,0 +1,51 @@
+@userId = 1c88a148-6814-4cf0-8572-2e6d9b2a744e
+
+### Create User (Customer)
+POST http://localhost:8084/api/v1/users
+Content-Type: application/json
+
+{
+  "firstName": "Mario",
+  "lastName": "Rossi",
+  "email": "mario.rossi@example.com",
+  "phoneNumber": "3331234567",
+  "eligible": true,
+  "role": "CUSTOMER"
+}
+
+### Create User (Staff)
+POST http://localhost:8082/api/v1/users
+Content-Type: application/json
+
+{
+  "firstName": "Luisa",
+  "lastName": "Bianchi",
+  "email": "luisa.bianchi@example.com",
+  "phoneNumber": "3337654321",
+  "eligible": true,
+  "role": "STAFF"
+}
+
+### Get User by ID
+GET http://localhost:8082/api/v1/users/{{userId}}
+Accept: application/json
+
+### Update User
+PUT http://localhost:8082/api/v1/users/{{userId}}
+Content-Type: application/json
+
+{
+  "firstName": "Maria",
+  "lastName": "Verdi",
+  "email": "maria.verdi@example.com",
+  "phoneNumber": "3391122334",
+  "eligible": false,
+  "role": "CUSTOMER"
+}
+
+### Delete User
+DELETE http://localhost:8082/api/v1/users/{{userId}}
+
+### Check Eligibility (should work for CUSTOMER only)
+GET http://localhost:8082/api/v1/users/{{userId}}/eligibility
+Accept: application/json
